@@ -1,0 +1,164 @@
+{
+ "segments": [
+  {
+   "key": "macro",
+   "name": "Macro Global",
+   "active": true,
+   "order": 0,
+   "color": "#222833"
+  },
+  {
+   "key": "corporate",
+   "name": "Corporate & M&A",
+   "active": true,
+   "order": 1,
+   "color": "#44546A"
+  },
+  {
+   "key": "commodities",
+   "name": "Commodities",
+   "active": true,
+   "order": 2,
+   "color": "#6E2B3B"
+  },
+  {
+   "key": "politica",
+   "name": "Política y Economía",
+   "active": true,
+   "order": 3,
+   "color": "#5E7E95"
+  },
+  {
+   "key": "foods",
+   "name": "Foods, Aceites & Consumo",
+   "active": true,
+   "order": 4,
+   "color": "#5394AC"
+  },
+  {
+   "key": "agro",
+   "name": "Agro",
+   "active": true,
+   "order": 5,
+   "color": "#78A9BA"
+  },
+  {
+   "key": "tech",
+   "name": "Tech, IA & Robotics",
+   "active": true,
+   "order": 6,
+   "color": "#8399B2"
+  },
+  {
+   "key": "metales",
+   "name": "Metales & Minería",
+   "active": true,
+   "order": 7,
+   "color": "#7A7A7B"
+  },
+  {
+   "key": "auto",
+   "name": "Automotor & CDA",
+   "active": true,
+   "order": 8,
+   "color": "#357083"
+  },
+  {
+   "key": "energia",
+   "name": "Energia",
+   "active": true,
+   "order": 10,
+   "color": "#57247F"
+  }
+ ],
+ "countries": [
+  {
+   "code": "170",
+   "name": "Colombia",
+   "active": true,
+   "order": 0,
+   "region": "la",
+   "priority": "alta"
+  },
+  {
+   "code": "840",
+   "name": "Estados Unidos",
+   "active": true,
+   "order": 1,
+   "region": "na",
+   "priority": "alta"
+  },
+  {
+   "code": "484",
+   "name": "México",
+   "active": true,
+   "order": 2,
+   "region": "na",
+   "priority": "alta"
+  },
+  {
+   "code": "076",
+   "name": "Brasil",
+   "active": true,
+   "order": 3,
+   "region": "la",
+   "priority": "alta"
+  },
+  {
+   "code": "724",
+   "name": "España",
+   "active": true,
+   "order": 4,
+   "region": "eu",
+   "priority": "alta"
+  },
+  {
+   "code": "604",
+   "name": "Perú",
+   "active": true,
+   "order": 5,
+   "region": "la",
+   "priority": "normal"
+  },
+  {
+   "code": "152",
+   "name": "Chile",
+   "active": true,
+   "order": 6,
+   "region": "la",
+   "priority": "normal"
+  },
+  {
+   "code": "218",
+   "name": "Ecuador",
+   "active": true,
+   "order": 7,
+   "region": "la",
+   "priority": "normal"
+  },
+  {
+   "code": "591",
+   "name": "Panamá",
+   "active": true,
+   "order": 8,
+   "region": "la",
+   "priority": "normal"
+  },
+  {
+   "code": "032",
+   "name": "Argentina",
+   "active": true,
+   "order": 9,
+   "region": "la",
+   "priority": "normal"
+  },
+  {
+   "code": "862",
+   "name": "Venezuela",
+   "active": true,
+   "order": 10,
+   "region": "la",
+   "priority": "normal"
+  }
+ ]
+}

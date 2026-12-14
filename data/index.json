@@ -1,0 +1,107 @@
+[
+ {
+  "id": "2026-12-14",
+  "date": "2026-12-14",
+  "kind": "daily",
+  "label": "Edición diaria",
+  "count": 14,
+  "segs": [
+   "corporate",
+   "energia",
+   "foods",
+   "macro",
+   "politica",
+   "tech"
+  ]
+ },
+ {
+  "id": "2026-12-07",
+  "date": "2026-12-07",
+  "kind": "weekly",
+  "label": "Del 24 de noviembre al 7 de diciembre de 2026",
+  "count": 77,
+  "segs": [
+   "agro",
+   "auto",
+   "commodities",
+   "corporate",
+   "foods",
+   "macro",
+   "metales",
+   "politica",
+   "tech"
+  ]
+ },
+ {
+  "id": "2026-11-23",
+  "date": "2026-11-23",
+  "kind": "daily",
+  "label": "Edición diaria",
+  "count": 42,
+  "segs": [
+   "agro",
+   "auto",
+   "commodities",
+   "corporate",
+   "foods",
+   "macro",
+   "metales",
+   "politica",
+   "tech"
+  ]
+ },
+ {
+  "id": "2026-11-09",
+  "date": "2026-11-09",
+  "kind": "daily",
+  "label": "Edición diaria",
+  "count": 54,
+  "segs": [
+   "agro",
+   "auto",
+   "commodities",
+   "corporate",
+   "foods",
+   "macro",
+   "metales",
+   "politica",
+   "tech"
+  ]
+ },
+ {
+  "id": "2026-11-03",
+  "date": "2026-11-03",
+  "kind": "daily",
+  "label": "Edición diaria",
+  "count": 57,
+  "segs": [
+   "agro",
+   "auto",
+   "commodities",
+   "corporate",
+   "foods",
+   "macro",
+   "metales",
+   "politica",
+   "tech"
+  ]
+ },
+ {
+  "id": "2026-10-26",
+  "date": "2026-10-26",
+  "kind": "daily",
+  "label": "Edición diaria",
+  "count": 64,
+  "segs": [
+   "agro",
+   "auto",
+   "commodities",
+   "corporate",
+   "foods",
+   "macro",
+   "metales",
+   "politica",
+   "tech"
+  ]
+ }
+]
