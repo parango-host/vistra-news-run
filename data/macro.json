@@ -1,0 +1,532 @@
+{
+ "asof": "2026-12-15",
+ "sources": [
+  {
+   "key": "bancolombia",
+   "name": "Bancolombia",
+   "url": "https://www.portafolio.co/economia/bancolombia-recorta-al-2-su-pronostico-de-crecimiento-para-colombia-en-2027-por-menor-consumo-e-inversion-508334",
+   "note": "Investigaciones Económicas Bancolombia, 15 dic 2026"
+  },
+  {
+   "key": "fitch",
+   "name": "Fitch Ratings",
+   "url": "https://www.steelorbis.com/steel-news/latest-news/fitch-raises-global-growth-forecasts-for-2026-2027-expects-tighter-monetary-policy-1497606.htm",
+   "note": "Global Economic Outlook, 14 dic 2026"
+  },
+  {
+   "key": "fmi",
+   "name": "FMI",
+   "url": "https://www.larepublica.co/globoeconomia/fmi-reduce-las-previsiones-de-crecimiento-de-colombia-para-2026-y-2027-ante-las-presiones-inflacionarias-4502073",
+   "note": "World Economic Outlook, oct 2026"
+  },
+  {
+   "key": "bm",
+   "name": "Banco Mundial",
+   "url": "https://www.portafolio.co/economia/crecimiento/banco-mundial-mejora-su-proyeccion-de-crecimiento-para-colombia-en-2027-pero-advierte-por-estos-riesgos-503983",
+   "note": "Actualización ALC, 6 oct 2026"
+  },
+  {
+   "key": "ocde",
+   "name": "OCDE",
+   "url": "https://www.larepublica.co/globoeconomia/ocde-ve-pib-del-bloque-en-1-9-en-2026-mientras-colombia-alcanzaria-2-4540381",
+   "note": "Economic Outlook, 4 dic 2026"
+  },
+  {
+   "key": "fed",
+   "name": "Reserva Federal (SEP)",
+   "url": "https://economics.td.com/us-fomc-statement",
+   "note": "FOMC 8-9 dic 2026"
+  },
+  {
+   "key": "focus",
+   "name": "Banco Central de Brasil (Focus)",
+   "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+   "note": "Boletín Focus, 14 dic 2026"
+  }
+ ],
+ "indicators": [
+  {
+   "key": "ipc_col",
+   "name": "Inflación Colombia (IPC)",
+   "group": "Colombia",
+   "country": "170",
+   "unit": "%",
+   "historySource": "DANE, cierre de año",
+   "history": [
+    {
+     "period": "2023",
+     "value": 9.28
+    },
+    {
+     "period": "2024",
+     "value": 5.2
+    },
+    {
+     "period": "2025",
+     "value": 5.1
+    }
+   ],
+   "current": {
+    "value": 6.62,
+    "period": "nov 2026",
+    "label": "Anual",
+    "source": "DANE",
+    "url": "https://www.dane.gov.co/files/operaciones/IPC/nov2026/press-IPC-nov2026.pdf"
+   },
+   "forecasts": [
+    {
+     "source": "bancolombia",
+     "date": "2026-12-15",
+     "label": "Fin de año",
+     "url": "https://www.portafolio.co/economia/bancolombia-recorta-al-2-su-pronostico-de-crecimiento-para-colombia-en-2027-por-menor-consumo-e-inversion-508334",
+     "values": {
+      "2026": 6.9,
+      "2027": 5.5
+     }
+    },
+    {
+     "source": "fmi",
+     "date": "2026-10-14",
+     "label": "Promedio anual",
+     "url": "https://www.larepublica.co/globoeconomia/fmi-reduce-las-previsiones-de-crecimiento-de-colombia-para-2026-y-2027-ante-las-presiones-inflacionarias-4502073",
+     "values": {
+      "2026": 6.0,
+      "2027": 5.7
+     }
+    },
+    {
+     "source": "ocde",
+     "date": "2026-12-04",
+     "label": "Promedio anual",
+     "url": "https://www.larepublica.co/globoeconomia/ocde-ve-pib-del-bloque-en-1-9-en-2026-mientras-colombia-alcanzaria-2-4540381",
+     "values": {
+      "2026": 6.0,
+      "2027": 5.9,
+      "2028": 4.4
+     }
+    },
+    {
+     "source": "bm",
+     "date": "2026-10-06",
+     "label": "Cierre (≈)",
+     "url": "https://www.portafolio.co/economia/crecimiento/banco-mundial-mejora-su-proyeccion-de-crecimiento-para-colombia-en-2027-pero-advierte-por-estos-riesgos-503983",
+     "values": {
+      "2026": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "key": "tpm_col",
+   "name": "Tasa de política BanRep",
+   "group": "Colombia",
+   "country": "170",
+   "unit": "%",
+   "historySource": "BanRep, cierre de año",
+   "history": [
+    {
+     "period": "2023",
+     "value": 13.0
+    },
+    {
+     "period": "2024",
+     "value": 9.5
+    }
+   ],
+   "current": {
+    "value": 12.25,
+    "period": "desde 22 nov 2026",
+    "label": "Vigente",
+    "source": "IFM Noticias",
+    "url": "https://ifmnoticias.com/economicas/el-banco-de-la-republica-afronta-su-ultima-junta-del-ano-con-la-tasa-anclada-en-/"
+   },
+   "forecasts": [
+    {
+     "source": "bancolombia",
+     "date": "2026-12-15",
+     "label": "Cierre",
+     "url": "https://www.portafolio.co/economia/bancolombia-recorta-al-2-su-pronostico-de-crecimiento-para-colombia-en-2027-por-menor-consumo-e-inversion-508334",
+     "values": {
+      "2027": 11.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "pib_col",
+   "name": "Crecimiento PIB Colombia",
+   "group": "Colombia",
+   "country": "170",
+   "unit": "%",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "bancolombia",
+     "date": "2026-12-15",
+     "url": "https://www.portafolio.co/economia/bancolombia-recorta-al-2-su-pronostico-de-crecimiento-para-colombia-en-2027-por-menor-consumo-e-inversion-508334",
+     "values": {
+      "2026": 2.1,
+      "2027": 2.0
+     }
+    },
+    {
+     "source": "fmi",
+     "date": "2026-10-14",
+     "url": "https://www.larepublica.co/globoeconomia/fmi-reduce-las-previsiones-de-crecimiento-de-colombia-para-2026-y-2027-ante-las-presiones-inflacionarias-4502073",
+     "values": {
+      "2026": 2.2,
+      "2027": 2.3
+     }
+    },
+    {
+     "source": "bm",
+     "date": "2026-10-06",
+     "url": "https://www.portafolio.co/economia/crecimiento/banco-mundial-mejora-su-proyeccion-de-crecimiento-para-colombia-en-2027-pero-advierte-por-estos-riesgos-503983",
+     "values": {
+      "2026": 2.3,
+      "2027": 2.6,
+      "2028": 2.5
+     }
+    },
+    {
+     "source": "ocde",
+     "date": "2026-12-04",
+     "url": "https://www.larepublica.co/globoeconomia/ocde-ve-pib-del-bloque-en-1-9-en-2026-mientras-colombia-alcanzaria-2-4540381",
+     "values": {
+      "2026": 2.0,
+      "2027": 1.8
+     }
+    }
+   ]
+  },
+  {
+   "key": "trm",
+   "name": "TRM promedio (COP por USD)",
+   "group": "Colombia",
+   "country": "170",
+   "unit": "COP",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "bancolombia",
+     "date": "2026-09-23",
+     "label": "Promedio anual",
+     "url": "https://www.portafolio.co/economia/bancolombia-recorta-al-2-su-pronostico-de-crecimiento-para-colombia-en-2027-por-menor-consumo-e-inversion-508334",
+     "values": {
+      "2026": 3420,
+      "2027": 3330
+     }
+    }
+   ]
+  },
+  {
+   "key": "cpi_us",
+   "name": "Inflación EE. UU. (CPI)",
+   "group": "Estados Unidos",
+   "country": "840",
+   "unit": "%",
+   "historySource": "BLS, diciembre a/a",
+   "history": [
+    {
+     "period": "2023",
+     "value": 3.4
+    },
+    {
+     "period": "2024",
+     "value": 2.9
+    },
+    {
+     "period": "2025",
+     "value": 2.7
+    }
+   ],
+   "current": {
+    "value": 3.7,
+    "period": "nov 2026",
+    "label": "Anual (subyacente 2,9%)",
+    "source": "Stock Analysis / BLS",
+    "url": "https://stockanalysis.com/news/cpi-inflation-november-2026/"
+   },
+   "forecasts": [
+    {
+     "source": "ocde",
+     "date": "2026-12-04",
+     "label": "Promedio anual",
+     "url": "https://www.larepublica.co/globoeconomia/ocde-ve-pib-del-bloque-en-1-9-en-2026-mientras-colombia-alcanzaria-2-4540381",
+     "values": {
+      "2026": 3.4,
+      "2027": 2.5,
+      "2028": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "key": "pce_us",
+   "name": "PCE subyacente EE. UU.",
+   "group": "Estados Unidos",
+   "country": "840",
+   "unit": "%",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "fed",
+     "date": "2026-12-09",
+     "label": "Mediana SEP",
+     "url": "https://economics.td.com/us-fomc-statement",
+     "values": {
+      "2026": 3.3,
+      "2027": 2.7,
+      "2028": 2.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "ff",
+   "name": "Tasa de fondos federales",
+   "group": "Estados Unidos",
+   "country": "840",
+   "unit": "%",
+   "history": [],
+   "current": {
+    "value": 4.25,
+    "period": "desde 9 dic 2026",
+    "label": "Rango 4,00–4,25 (techo)",
+    "source": "TD Economics",
+    "url": "https://economics.td.com/us-fomc-statement"
+   },
+   "forecasts": [
+    {
+     "source": "fed",
+     "date": "2026-12-09",
+     "label": "Mediana SEP",
+     "url": "https://economics.td.com/us-fomc-statement",
+     "values": {
+      "2027": 4.6
+     }
+    },
+    {
+     "source": "fitch",
+     "date": "2026-12-14",
+     "label": "Tras dos alzas",
+     "url": "https://www.steelorbis.com/steel-news/latest-news/fitch-raises-global-growth-forecasts-for-2026-2027-expects-tighter-monetary-policy-1497606.htm",
+     "values": {
+      "2027": 4.75
+     }
+    }
+   ]
+  },
+  {
+   "key": "sofr",
+   "name": "SOFR",
+   "group": "Estados Unidos",
+   "country": "840",
+   "unit": "%",
+   "history": [],
+   "current": {
+    "value": 4.13,
+    "period": "11 dic 2026",
+    "label": "Diaria",
+    "source": "SOFRRate.com",
+    "url": "https://www.sofrrate.com/sofr-rate/2026-12"
+   },
+   "forecasts": []
+  },
+  {
+   "key": "pib_us",
+   "name": "Crecimiento PIB EE. UU.",
+   "group": "Estados Unidos",
+   "country": "840",
+   "unit": "%",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "fed",
+     "date": "2026-12-09",
+     "label": "Mediana SEP",
+     "url": "https://economics.td.com/us-fomc-statement",
+     "values": {
+      "2026": 2.9,
+      "2027": 2.5
+     }
+    },
+    {
+     "source": "fitch",
+     "date": "2026-12-14",
+     "url": "https://www.steelorbis.com/steel-news/latest-news/fitch-raises-global-growth-forecasts-for-2026-2027-expects-tighter-monetary-policy-1497606.htm",
+     "values": {
+      "2026": 2.5,
+      "2027": 2.4
+     }
+    },
+    {
+     "source": "ocde",
+     "date": "2026-12-04",
+     "url": "https://stockanalysis.com/news/oecd-raises-global-growth-forecast-december-2026/",
+     "values": {
+      "2026": 2.5,
+      "2027": 2.4,
+      "2028": 2.2
+     }
+    }
+   ]
+  },
+  {
+   "key": "ipca",
+   "name": "Inflación Brasil (IPCA)",
+   "group": "Brasil",
+   "country": "076",
+   "unit": "%",
+   "historySource": "IBGE, cierre de año",
+   "history": [
+    {
+     "period": "2023",
+     "value": 4.62
+    },
+    {
+     "period": "2024",
+     "value": 4.83
+    },
+    {
+     "period": "2025",
+     "value": 4.26
+    }
+   ],
+   "current": {
+    "value": 4.82,
+    "period": "nov 2026",
+    "label": "12 meses",
+    "source": "Jovem Pan / IBGE",
+    "url": "https://jovempan.com.br/economia/ipca-sobe-036-em-novembro-e-acumula-alta-de-482-em-12-meses/"
+   },
+   "forecasts": [
+    {
+     "source": "focus",
+     "date": "2026-12-14",
+     "label": "Mediana mercado",
+     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "values": {
+      "2026": 5.2,
+      "2027": 5.32,
+      "2028": 4.02
+     }
+    },
+    {
+     "source": "fmi",
+     "date": "2026-10-14",
+     "url": "https://www.larepublica.co/globoeconomia/fmi-reduce-las-previsiones-de-crecimiento-de-colombia-para-2026-y-2027-ante-las-presiones-inflacionarias-4502073",
+     "values": {
+      "2026": 4.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "selic",
+   "name": "Tasa Selic",
+   "group": "Brasil",
+   "country": "076",
+   "unit": "%",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "focus",
+     "date": "2026-12-14",
+     "label": "Fin de año",
+     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "values": {
+      "2026": 13.75,
+      "2027": 13.0,
+      "2028": 11.0
+     }
+    }
+   ]
+  },
+  {
+   "key": "pib_br",
+   "name": "Crecimiento PIB Brasil",
+   "group": "Brasil",
+   "country": "076",
+   "unit": "%",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "focus",
+     "date": "2026-12-14",
+     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "values": {
+      "2026": 1.7,
+      "2027": 0.7
+     }
+    },
+    {
+     "source": "fmi",
+     "date": "2026-10-14",
+     "url": "https://www.larepublica.co/globoeconomia/fmi-reduce-las-previsiones-de-crecimiento-de-colombia-para-2026-y-2027-ante-las-presiones-inflacionarias-4502073",
+     "values": {
+      "2026": 2.2,
+      "2027": 1.9
+     }
+    },
+    {
+     "source": "bm",
+     "date": "2026-10-06",
+     "url": "https://www.portafolio.co/economia/crecimiento/banco-mundial-mejora-su-proyeccion-de-crecimiento-para-colombia-en-2027-pero-advierte-por-estos-riesgos-503983",
+     "values": {
+      "2026": 2.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "brl",
+   "name": "Tasa de cambio (BRL por USD)",
+   "group": "Brasil",
+   "country": "076",
+   "unit": "BRL",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "focus",
+     "date": "2026-12-14",
+     "label": "Fin de año",
+     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "values": {
+      "2026": 5.6,
+      "2027": 5.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "pib_w",
+   "name": "Crecimiento PIB mundial",
+   "group": "Global",
+   "country": "GLB",
+   "unit": "%",
+   "history": [],
+   "forecasts": [
+    {
+     "source": "fitch",
+     "date": "2026-12-14",
+     "url": "https://www.steelorbis.com/steel-news/latest-news/fitch-raises-global-growth-forecasts-for-2026-2027-expects-tighter-monetary-policy-1497606.htm",
+     "values": {
+      "2026": 2.8,
+      "2027": 2.7
+     }
+    },
+    {
+     "source": "ocde",
+     "date": "2026-12-04",
+     "url": "https://stockanalysis.com/news/oecd-raises-global-growth-forecast-december-2026/",
+     "values": {
+      "2026": 3.2,
+      "2027": 3.3,
+      "2028": 3.3
+     }
+    }
+   ]
+  }
+ ]
+}
