@@ -1,5 +1,24 @@
 [
  {
+  "id": "2026-12-15",
+  "date": "2026-12-15",
+  "kind": "daily",
+  "label": "Edición diaria",
+  "count": 45,
+  "segs": [
+   "agro",
+   "auto",
+   "commodities",
+   "corporate",
+   "energia",
+   "foods",
+   "macro",
+   "metales",
+   "politica",
+   "tech"
+  ]
+ },
+ {
   "id": "2026-12-14",
   "date": "2026-12-14",
   "kind": "daily",

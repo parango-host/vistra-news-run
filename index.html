@@ -53,6 +53,13 @@ button{cursor:pointer}
 .tk .up{color:#7FD1A8}.tk .down{color:#F09AA9}
 @keyframes tick{to{transform:translateX(-50%)}}
 
+.heads{max-width:1500px;margin:22px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.heads:empty{display:none}
+.head{display:flex;flex-direction:column;justify-content:flex-start;width:100%;text-align:left;background:#2F3B48;border:1px solid #4A5B6A;border-radius:var(--r);padding:18px 20px;color:#fff}
+.head:hover{border-color:var(--accent)}
+.head .k{display:block;font-size:12.5px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.head .h{display:block;font-size:clamp(18px,1.5vw,22px);line-height:1.35;font-weight:600}
+.head .m{display:block;margin-top:10px;font-size:12.5px;color:#B9C9D4}
 .explorer{max-width:1500px;margin:0 auto;padding:20px 24px 8px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);gap:20px}
 .mapcard{position:sticky;top:76px;align-self:start;background:var(--ink);border-radius:var(--r);overflow:hidden}
 .regions{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid #34424F}
@@ -116,6 +123,18 @@ button{cursor:pointer}
 .ct td:nth-child(3),.ct td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
 .ct td:nth-child(4){font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}
+.fxw{overflow-x:auto}
+.fxt{width:100%;border-collapse:collapse;font-size:13.5px}
+.fxt th{padding:11px 14px;font-size:12.5px;font-weight:600;text-align:left;background:var(--ink);color:var(--accent);white-space:nowrap}
+.fxt td{padding:8px 14px;border-top:1px solid var(--mist-2)}
+.fxt td:first-child{font-weight:600;white-space:nowrap}
+.fxt td:nth-child(2){color:var(--gray)}
+.fxt th:nth-child(n+3),.fxt td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fxt td:nth-child(5){font-weight:600}
+.trm{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.trm div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+.trm b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.trm span{font-size:12.5px;color:var(--gray)}
 .note{font-size:12.5px;color:var(--gray);margin-top:8px}
 
 .scrim{position:fixed;inset:0;background:rgba(34,40,51,.45);opacity:0;pointer-events:none;transition:.2s;z-index:60}
@@ -181,11 +200,11 @@ footer img{height:44px}
 @media (max-width:1050px){
   .explorer{grid-template-columns:minmax(0,1fr)}
   .mapcard,.listcol{position:static;max-height:none;overflow:visible}
-  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .cgrid,.heads{grid-template-columns:minmax(0,1fr)}
   .rep{grid-template-columns:minmax(0,1fr)}
   .cfg .grid{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:600px){.top{padding:8px 12px}.brand span{display:none}.hr{grid-template-columns:minmax(0,1fr)}.hr span:last-child{text-align:left}}
+@media (max-width:600px){.fxt td:nth-child(2),.fxt th:nth-child(2){display:none}.fxt th,.fxt td{padding-left:9px;padding-right:9px}.top{padding:8px 12px}.brand span{display:none}.hr{grid-template-columns:minmax(0,1fr)}.hr span:last-child{text-align:left}}
 </style>
 </head>
 <body>
@@ -210,6 +229,7 @@ footer img{height:44px}
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
+    <div class="heads" id="heads" aria-label="Titulares del día"></div>
     <div class="ticker" id="tickerw"><div class="track" id="ticker"></div></div>
   </section>
 
@@ -237,6 +257,13 @@ footer img{height:44px}
     <h2><b>Commodities</b> · precio y variación semanal</h2>
     <div class="cgrid" id="cgrid"></div>
     <div class="note">Fuente: <a href="https://tradingeconomics.com/commodities" target="_blank" rel="noopener">tradingeconomics.com/commodities</a>, precios tomados el día de la edición.</div>
+  </section>
+
+  <section class="sec" id="fxsec" style="display:none">
+    <h2><b>TRM y divisas</b> · apertura y cierre del <span id="fxdate"></span></h2>
+    <div class="trm" id="trm"></div>
+    <div class="cbox fxw"><table class="fxt"><thead><tr><th>Par</th><th>Moneda</th><th>Apertura</th><th>Cierre</th><th>Var. diaria</th></tr></thead><tbody id="fxb"></tbody></table></div>
+    <div class="note">Variación frente al cierre anterior. La TRM es el promedio oficial del día, certificado por la Superintendencia Financiera, y no tiene apertura ni cierre. <span id="fxsrc"></span></div>
   </section>
 </main>
 
@@ -510,6 +537,18 @@ async function showEdition(id){
   $('cgrid').innerHTML = groups.map(g => `<div class="cbox"><h4>${esc(g)}</h4><table class="ct">` + cs.filter(c => c.group === g).map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.unit)}</td><td>${esc(c.price)}</td><td class="${cl(c.weekly)}">${esc(c.weekly)}</td></tr>`).join('') + '</table></div>').join('');
   const tk = cs.map(c => `<span class="tk"><b>${esc(c.name)}</b><i>${esc(c.unit)}</i>${esc(c.price)} <span class="${cl(c.weekly)}">${cl(c.weekly) === 'down' ? '▼' : '▲'} ${esc(c.weekly)}</span></span>`).join('');
   $('ticker').innerHTML = tk + tk;
+  const hl = cur.headlines || {};
+  $('heads').innerHTML = [['macro','Titular macro'],['colombia','Titular Colombia']].map(([k,l]) => {
+    const n = hl[k] ? its.findIndex(i => i.url === hl[k]) : -1; if (n < 0) return '';
+    const i = its[n]; return `<button class="head" data-h="${n}"><span class="k">${l}</span><span class="h">${esc(i.summary)}</span><span class="m">${esc(i.source)} · ${esc(fShort(i.date))}</span></button>`; }).join('');
+  const fx = cur.fx || {}, fr = fx.rates || [];
+  $('fxsec').style.display = fr.length ? '' : 'none';
+  if (fr.length){
+    $('fxdate').textContent = fLong(fx.date);
+    $('trm').innerHTML = (fx.trm||[]).map(t => `<div><b>$${esc(t.value)}</b><span>TRM vigente el ${esc(fShort(t.date))}</span></div>`).join('');
+    $('fxb').innerHTML = fr.map(f => `<tr><td>${esc(f.pair)}</td><td>${esc(f.name)}</td><td>${esc(f.open)}</td><td>${esc(f.close)}</td><td class="${cl(f.change)}">${esc(f.change)}</td></tr>`).join('');
+    $('fxsrc').textContent = 'Fuentes: ' + [...new Set(['datos.gov.co (TRM)', ...fr.map(f => `${f.source}`)])].join(', ') + '.';
+  }
   if (svg){ svg.call(zoom.transform, d3.zoomIdentity); $('where').textContent = 'Mundo'; }
   renderRegions(); paintMap(); renderList();
 }
@@ -576,6 +615,7 @@ document.querySelector('.filters').addEventListener('click', e => {
 });
 $('ctx').addEventListener('click', e => { if (e.target.id === 'clr'){ st.segs.clear(); st.types.clear(); st.scope = 'all'; $('q').value = ''; resetGeo(); } });
 $('list').addEventListener('click', e => { const c = e.target.closest('[data-i]'); if (c) openItem(cur, +c.dataset.i); });
+$('heads').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) openItem(cur, +b.dataset.h); });
 $('dx').addEventListener('click', closeDrawer); $('scrim').addEventListener('click', closeDrawer);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 $('toLatest').addEventListener('click', () => showEdition(INDEX[0].id));
