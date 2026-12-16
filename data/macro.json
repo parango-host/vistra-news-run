@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15",
+ "asof": "2026-12-16",
  "sources": [
   {
    "key": "bancolombia",
@@ -325,8 +325,8 @@
    "unit": "%",
    "history": [],
    "current": {
-    "value": 4.13,
-    "period": "11 dic 2026",
+    "value": 4.2,
+    "period": "15 dic 2026",
     "label": "Diaria",
     "source": "SOFRRate.com",
     "url": "https://www.sofrrate.com/sofr-rate/2026-12"
@@ -441,7 +441,14 @@
       "2028": 11.0
      }
     }
-   ]
+   ],
+   "current": {
+    "value": 13.75,
+    "period": "desde la reunión del 8-9 dic 2026",
+    "label": "Vigente, sin cambios",
+    "source": "La República",
+    "url": "https://www.larepublica.co/globoeconomia/brasil-preve-que-tasas-sigan-altas-pese-a-una-desaceleracion-mas-pronunciada-4547279"
+   }
   },
   {
    "key": "pib_br",
