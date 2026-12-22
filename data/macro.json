@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-22",
  "sources": [
   {
    "key": "bancolombia",
@@ -40,8 +40,8 @@
   {
    "key": "focus",
    "name": "Banco Central de Brasil (Focus)",
-   "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
-   "note": "Boletín Focus, 14 dic 2026"
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
+   "note": "Boletín Focus, 21 dic 2026"
   }
  ],
  "indicators": [
@@ -134,11 +134,11 @@
     }
    ],
    "current": {
-    "value": 12.25,
-    "period": "desde 22 nov 2026",
-    "label": "Vigente",
-    "source": "IFM Noticias",
-    "url": "https://ifmnoticias.com/economicas/el-banco-de-la-republica-afronta-su-ultima-junta-del-ano-con-la-tasa-anclada-en-/"
+    "value": 12.5,
+    "period": "desde 19 dic 2026",
+    "label": "Vigente (alza de 25 pb el 18 dic; votación 4-2-1)",
+    "source": "Banco de la República",
+    "url": "https://banrep.gov.co/es/noticias/junta-directiva/junta-directiva-diciembre-2026"
    },
    "forecasts": [
     {
@@ -326,7 +326,7 @@
    "history": [],
    "current": {
     "value": 4.18,
-    "period": "16 dic 2026",
+    "period": "18 dic 2026",
     "label": "Diaria",
     "source": "SOFRRate.com",
     "url": "https://www.sofrrate.com/sofr-rate/2026-12"
@@ -403,13 +403,13 @@
    "forecasts": [
     {
      "source": "focus",
-     "date": "2026-12-14",
+     "date": "2026-12-21",
      "label": "Mediana mercado",
-     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
      "values": {
       "2026": 5.2,
-      "2027": 5.32,
-      "2028": 4.02
+      "2027": 5.38,
+      "2028": 4.07
      }
     },
     {
@@ -432,12 +432,11 @@
    "forecasts": [
     {
      "source": "focus",
-     "date": "2026-12-14",
+     "date": "2026-12-21",
      "label": "Fin de año",
-     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
      "values": {
-      "2026": 13.75,
-      "2027": 13.0,
+      "2027": 12.75,
       "2028": 11.0
      }
     }
@@ -460,11 +459,11 @@
    "forecasts": [
     {
      "source": "focus",
-     "date": "2026-12-14",
-     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "date": "2026-12-21",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
      "values": {
-      "2026": 1.7,
-      "2027": 0.7
+      "2026": 1.69,
+      "2027": 0.6
      }
     },
     {
@@ -496,12 +495,12 @@
    "forecasts": [
     {
      "source": "focus",
-     "date": "2026-12-14",
+     "date": "2026-12-21",
      "label": "Fin de año",
-     "url": "https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros",
      "values": {
-      "2026": 5.6,
-      "2027": 5.5
+      "2026": 5.68,
+      "2027": 5.55
      }
     }
    ]
