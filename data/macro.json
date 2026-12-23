@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "sources": [
   {
    "key": "bancolombia",
@@ -280,7 +280,14 @@
       "2028": 2.3
      }
     }
-   ]
+   ],
+   "current": {
+    "value": 3.4,
+    "period": "nov 2026",
+    "label": "Anual (general 3,8%)",
+    "source": "Fox Business / BEA",
+    "url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report"
+   }
   },
   {
    "key": "ff",
@@ -325,11 +332,11 @@
    "unit": "%",
    "history": [],
    "current": {
-    "value": 4.18,
-    "period": "18 dic 2026",
+    "value": 4.17,
+    "period": "22 dic 2026",
     "label": "Diaria",
-    "source": "SOFRRate.com",
-    "url": "https://www.sofrrate.com/sofr-rate/2026-12"
+    "source": "Federal Reserve Bank of New York",
+    "url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
    },
    "forecasts": []
   },
@@ -370,7 +377,14 @@
       "2028": 2.2
      }
     }
-   ]
+   ],
+   "current": {
+    "value": 4.3,
+    "period": "3T 2026",
+    "label": "Trimestral anualizado (tercera estimación)",
+    "source": "BEA",
+    "url": "https://www.bea.gov/sites/default/files/2026-12/gdp3q26-3rd.pdf"
+   }
   },
   {
    "key": "ipca",
