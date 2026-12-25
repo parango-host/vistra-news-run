@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "sources": [
   {
    "key": "bancolombia",
@@ -332,10 +332,10 @@
    "unit": "%",
    "history": [],
    "current": {
-    "value": 4.17,
-    "period": "22 dic 2026",
+    "value": 4.19,
+    "period": "23 dic 2026",
     "label": "Diaria",
-    "source": "Federal Reserve Bank of New York",
+    "source": "Federal Reserve Bank of New York (vía sofrrate.com y stockmarketwatch.com)",
     "url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
    },
    "forecasts": []
