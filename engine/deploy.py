@@ -12,7 +12,7 @@ Variables de entorno (se guardan como secretos, nunca en el código):
   DEPLOY_PASSWORD  o, para SFTP, DEPLOY_KEY (llave privada en texto)
   DEPLOY_DIR       carpeta del sitio en el servidor, p. ej. public_html/newsrun
 """
-import argparse, io, os, posixpath, sys
+import argparse, io, os, posixpath, re, socket, sys
 
 SKIP_DIRS = {'.git', '.github', 'engine', 'config', '__pycache__', 'node_modules'}
 SKIP_FILES = {'README.md', 'LEERME.md', '.gitignore', 'changed.txt', 'run-report.json', 'CNAME', '.nojekyll'}
@@ -117,6 +117,16 @@ def main():
     files = sorted(set(files), key=lambda f: (f == 'data/index.json', f))
     proto = os.environ.get('DEPLOY_PROTOCOL', 'ftps').lower()
     host, port, user = os.environ['DEPLOY_HOST'], os.environ.get('DEPLOY_PORT'), os.environ['DEPLOY_USER']
+    # tolera valores pegados con espacios, "ftp://" o "/" final
+    host = re.sub(r'^[a-z]+://', '', host.strip(), flags=re.I).split('/')[0].strip()
+    port, user = (port or '').strip() or None, user.strip()
+    fallback = os.environ.get('DEPLOY_HOST_FALLBACK', '').strip()
+    if fallback:
+        try:
+            socket.getaddrinfo(host, None)
+        except socket.gaierror:
+            print('El servidor FTP no tiene DNS; uso la IP del hosting.')
+            host = fallback
     pw, key, base = os.environ.get('DEPLOY_PASSWORD'), os.environ.get('DEPLOY_KEY'), os.environ.get('DEPLOY_DIR', '').strip('/')
     conn = SFTP(host, port, user, pw, key) if proto == 'sftp' else FTP(host, port, user, pw, tls=(proto == 'ftps'))
     try:

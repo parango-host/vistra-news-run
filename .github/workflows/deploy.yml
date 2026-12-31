@@ -27,6 +27,7 @@ jobs:
       DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
       DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+      DEPLOY_HOST_FALLBACK: 107.180.112.19
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,3 +46,16 @@ jobs:
             cat changed.txt
             python engine/deploy.py --site . --stdin < changed.txt
           fi
+
+      - name: Diagnóstico si falla (no muestra claves)
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import os, socket
+          h = os.environ.get('DEPLOY_HOST', '')
+          print('DEPLOY_HOST: largo', len(h), '| espacios', h != h.strip(), '| empieza con ftp://', h.lower().startswith('ftp://'), '| tiene @', '@' in h)
+          for n in ['ftp.vistraadvisors.com', 'vistraadvisors.com', 'newsrun.vistraadvisors.com']:
+              try: print(n, '->', socket.gethostbyname(n))
+              except Exception as e: print(n, '-> sin DNS', e)
+          print('DEPLOY_USER tiene @:', '@' in os.environ.get('DEPLOY_USER', ''), '| DEPLOY_PORT:', repr(os.environ.get('DEPLOY_PORT', ''))[:6])
+          PY
