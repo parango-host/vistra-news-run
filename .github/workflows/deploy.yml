@@ -28,7 +28,7 @@ jobs:
       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
       DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
       DEPLOY_HOST_FALLBACK: 107.180.112.19
-      DEPLOY_USER_DOMAIN: vistraadvisors.com
+      DEPLOY_REQUIRE_AT: "1"
     steps:
       - uses: actions/checkout@v4
         with:

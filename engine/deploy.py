@@ -120,9 +120,10 @@ def main():
     # tolera valores pegados con espacios, "ftp://" o "/" final
     host = re.sub(r'^[a-z]+://', '', host.strip(), flags=re.I).split('/')[0].strip()
     port, user = (port or '').strip() or None, user.strip()
-    dom = os.environ.get('DEPLOY_USER_DOMAIN', '').strip()
-    if proto != 'sftp' and dom and '@' not in user:
-        user = user + '@' + dom  # cPanel: las cuentas FTP adicionales son usuario@dominio
+    if proto != 'sftp' and os.environ.get('DEPLOY_REQUIRE_AT') and '@' not in user:
+        # cPanel: las cuentas FTP son usuario@dominio; sin @ fallaría el inicio de sesión
+        # y varios intentos fallidos bloquean la cuenta, así que no se intenta.
+        sys.exit('DEPLOY_USER no tiene @: debe ser el usuario FTP completo, por ejemplo newsrun@vistraadvisors.com')
     fallback = os.environ.get('DEPLOY_HOST_FALLBACK', '').strip()
     if fallback:
         try:
