@@ -28,6 +28,7 @@ jobs:
       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
       DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
       DEPLOY_HOST_FALLBACK: 107.180.112.19
+      DEPLOY_USER_DOMAIN: vistraadvisors.com
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,3 +60,14 @@ jobs:
               except Exception as e: print(n, '-> sin DNS', e)
           print('DEPLOY_USER tiene @:', '@' in os.environ.get('DEPLOY_USER', ''), '| DEPLOY_PORT:', repr(os.environ.get('DEPLOY_PORT', ''))[:6])
           PY
+
+      - name: Verificar sitio y candado
+        if: always()
+        run: |
+          echo "== Certificado https"
+          echo | openssl s_client -connect newsrun.vistraadvisors.com:443 -servername newsrun.vistraadvisors.com 2>/dev/null | openssl x509 -noout -issuer -subject -dates || echo "sin certificado"
+          echo "== Respuesta del sitio"
+          curl -sk -o /tmp/i.html -w "https %{http_code}\n" https://newsrun.vistraadvisors.com/ || true
+          curl -s -o /dev/null -w "http %{http_code}\n" http://newsrun.vistraadvisors.com/ || true
+          curl -sk -o /dev/null -w "index.json %{http_code}\n" https://newsrun.vistraadvisors.com/data/index.json || true
+          grep -o "<title>[^<]*" /tmp/i.html || true
