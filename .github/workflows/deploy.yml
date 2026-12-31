@@ -1,0 +1,47 @@
+name: Publicar en GoDaddy
+
+# Sube a newsrun.vistraadvisors.com lo que cambie en el repositorio (ediciones, Word y diseño).
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "assets/**", "data/**", "word/**", "robots.txt"]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Subir el sitio completo"
+        type: boolean
+        default: false
+
+concurrency: deploy
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_PROTOCOL: ${{ secrets.DEPLOY_PROTOCOL }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+      DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install paramiko
+
+      - name: Subir
+        run: |
+          if [ "${{ inputs.full }}" = "true" ]; then
+            python engine/deploy.py --site . --all
+          else
+            git diff --name-only HEAD~1 HEAD > changed.txt || true
+            cat changed.txt
+            python engine/deploy.py --site . --stdin < changed.txt
+          fi

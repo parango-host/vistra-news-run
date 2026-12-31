@@ -39,6 +39,13 @@ button{cursor:pointer}
 .hero h1{margin:10px 0 4px;font-weight:300;font-size:clamp(30px,3.6vw,48px);line-height:1.05}
 .hero h1 b{font-weight:700}
 .hero .sub{color:#B9C9D4;font-size:14px;max-width:70ch}
+.dl{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:10px 16px 10px 10px;border-radius:14px;background:var(--accent);color:var(--ink);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s}
+.dl:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.dl[hidden]{display:none}
+.dli{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#2B579A;color:#fff;font-weight:800;font-size:18px;font-family:Georgia,serif}
+.dl b{display:block;font-size:14.5px}
+.dl small{display:block;font-size:12px;opacity:.75}
+.dla{font-size:18px;font-weight:700;margin-left:4px}
 .back{display:none;margin-top:10px;font-size:13px;color:#DDE8EE}
 .back button{margin-left:8px;background:var(--accent);border:0;color:var(--ink);font-weight:600;border-radius:999px;padding:5px 12px;font-size:12px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,760px)}
@@ -270,6 +277,7 @@ footer img{height:44px}
         <span class="kind" id="kind">Edición diaria</span>
         <h1 id="htitle">News Run</h1>
         <div class="sub" id="hsub">Cargando la edición…</div>
+        <a class="dl" id="dl" hidden download><span class="dli" aria-hidden="true">W</span><span><b>Descargar el News Run en Word</b><small id="dlsub">Edición completa, lista para enviar o imprimir</small></span><span class="dla" aria-hidden="true">↓</span></a>
         <div class="back" id="back">Estás viendo una edición anterior.<button id="toLatest">Ir a la edición de hoy</button></div>
       </div>
       <div class="kpis" id="kpis"></div>
@@ -624,6 +632,7 @@ async function showEdition(id){
   $('htitle').innerHTML = wk ? `Lo más relevante <b>de la semana</b>` : `News Run <b>${esc(fShort(cur.date))}</b>`;
   $('hsub').textContent = (wk ? cur.label + ' · ' : '') + fLong(cur.date).replace(/^./, c => c.toUpperCase());
   $('back').style.display = latest ? 'none' : 'block';
+  if (cur.docx){ $('dl').href = cur.docx.split('/').map(encodeURIComponent).join('/'); $('dl').setAttribute('download', cur.docx.split('/').pop()); $('dlsub').textContent = (wk ? 'Edición semanal' : 'Edición del ' + fShort(cur.date)) + ' · archivo .docx'; $('dl').hidden = false; } else $('dl').hidden = true;
   const its = cur.items;
   const n = f => its.filter(i => (i.types||[]).some(t => f.includes(t))).length;
   const cs = cur.commodities || [];
