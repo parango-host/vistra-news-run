@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "sources": [
   {
    "key": "bancolombia",
@@ -332,8 +332,8 @@
    "unit": "%",
    "history": [],
    "current": {
-    "value": 4.22,
-    "period": "28 dic 2026",
+    "value": 4.2,
+    "period": "30 dic 2026",
     "label": "Diaria",
     "source": "Federal Reserve Bank of New York (API de tasas de referencia)",
     "url": "https://www.newyorkfed.org/markets/reference-rates/sofr"
